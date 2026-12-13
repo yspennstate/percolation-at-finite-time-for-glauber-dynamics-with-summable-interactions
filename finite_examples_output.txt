@@ -1,0 +1,36 @@
+ARW, wired 2 by 2 square, sleep rate 3/2
+  row sums   max absolute error 2.22e-16
+  company identity   max absolute error 1.67e-16
+  signed insertion identity   max absolute error 1.67e-16
+  commuting additions   max absolute error 1.11e-16
+  configuration reconstruction   max absolute error 4.44e-16
+  full product   max absolute error 6.94e-17
+  stationarity   max absolute error 2.78e-17
+  all 15 product eigenfunctions   max absolute error 2.22e-16
+  IDLA expansion   max absolute error 8.33e-17
+  worst separation   max absolute error 2.22e-16
+Open ASEP, product systems, nonzero gamma and delta
+  product balance at 0.23   max absolute error 1.39e-17
+  product balance at 0.77   max absolute error 1.39e-17
+  mean left current   max absolute error 4.44e-16
+  variance by discrepancy derivatives   max absolute error 1.78e-15
+  range formula   15625 drivers checked
+Planar orthant paths, depth 2, p=1/2
+  hierarchical normalization   max absolute error 0
+  probability of extinction by depth 2   max absolute error 0
+  all 65536 masks satisfy L <= H <= 4 L
+  E[L]=2.867500305, E[H]=3.691406250
+Logistic heat bath, six sites, directed weighted influence
+  variance decomposition   max absolute error 1.39e-16
+  gradient inequality at all sites and 25 times
+Illustrative orthant quadrature, not interval estimates
+  d    maximizing k     beta_d       beta_d / 2
+  4        3         0.19147912    0.09573956
+  5        3         0.30260798    0.15130399
+  6        4         0.45895961    0.22947981
+  7        4         0.58651798    0.29325899
+  8        5         0.72601009    0.36300504
+  9        5         0.85739867    0.42869933
+ 10        6         0.98868069    0.49434035
+ 11        6         1.12088776    0.56044388
+ 12        7         1.24793640    0.62396820

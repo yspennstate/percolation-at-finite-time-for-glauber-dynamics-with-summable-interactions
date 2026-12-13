@@ -1,0 +1,539 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{21,67,104}
+\usepackage[colorlinks=true,allcolors=linkink,pdftitle={Percolation at finite time for Glauber dynamics with summable interactions}]{hyperref}
+\usepackage{enumitem}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\p}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\NN}{\mathrm{nn}}
+\newcommand{\LL}{\leftrightarrow}
+\newcommand{\nc}{\nleftrightarrow}
+\newcommand{\cstar}{c_{*}}
+\newcommand{\pc}{p_{\mathrm{site}}}
+\newcommand{\e}{\mathrm e}
+\title[Percolation at finite time]{Percolation at finite time for Glauber dynamics with summable interactions}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 13, 2026}
+\begin{document}
+\begin{abstract}
+We study nearest-neighbour percolation in a planar logistic spin system started from independent spins.
+A Poisson insertion estimate in the decision-tree argument gives exponential decay of plus arms below the critical initial density and of minus star arms above it, for every summable nonnegative interaction. We bound correlations between functions of distant spin sets independently of the sizes of the sets. This yields a finite-size criterion for the times with a nontrivial transition. With square symmetries, percolation is absent at criticality. The results apply to the kernel $2^{-\lVert z\rVert_1}$ at time one and to summable power laws. For the nearest-neighbour Ising heat bath at positive temperature, the density transition persists at every finite time exactly when the inverse temperature is at least its equilibrium critical value.
+\end{abstract}
+\maketitle
+\section{Statements and scope}
+At each vertex of $\Z^2$ start an independent spin with probability $\rho$ of being $+1$. At independent rate-one Poisson rings reset the spin at $x$ to $+1$ with probability
+\[
+ p_x(\sigma)=\ell\left(\sum_z J(z)\sigma_{x+z}\right),
+ \qquad \ell(h)=(1+\e^{-h})^{-1},
+\]
+and to $-1$ otherwise. Assume $J(0)=0$, $J\ge0$ and $W=\sum_z J(z)<\infty$.
+Write $\mu_{\rho,T}$ for the law at time $0<T<\infty$. Star adjacency means sup distance one. Paths include their endpoints. Put $B_n=[-n,n]^2\cap\Z^2$ and $\partial B_n=B_n\setminus B_{n-1}$. For $G=\NN$ (nearest neighbours) or $G=*$ (star), let
+\[
+ \theta^G_n(\rho)=\mu_{\rho,T}(0\LL\partial B_n\text{ by plus }G\text{-paths}),\qquad
+ c_G=\inf\{\rho:\theta^G_\infty(\rho)>0\},\qquad c=c_{\NN},
+\]
+where $\theta^G_\infty=\lim_n\theta^G_n$ and \textbf{we put $\inf\varnothing=1$ on the density interval}. We will specify the status of the endpoint when this convention matters. Translation invariance and countability identify positive origin probability with positive probability of existence. The critical density in the motivating example is an ordinary interior infimum.
+\begin{theorem}\label{thm:main}
+For every summable kernel as above, $c+\cstar=1$ and $c\ge 1/2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $G=\NN,*$ and $0\le\rho<c_G$ there is $a>0$ with $\theta^G_n(\rho)\le\e^{-an}$ for every $n\ge1$.
+\item For $\rho>c$ the minus star arm from zero to $\partial B_n$ has probability at most $\e^{-an}$ for some $a>0$. For some $b>0$ and all $n\ge1$,
+\[
+ \mu_{\rho,T}\big(B_n\nc\partial B_{2n}\text{ by plus nearest-neighbour paths}\big)\le\e^{-bn}.
+\]
+\item Suppose additionally that $J$ has the symmetries of the square, denoted by $D_4$. There is no infinite plus nearest-neighbour cluster at $\rho=c$, including $c=1$. If $c<1$, there is also no infinite minus star cluster at $c$, and both colours have rectangle crossing probabilities bounded away from zero and one at every fixed aspect ratio.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:target}
+For $J(z)=2^{-\lVert z\rVert_1}$ off the origin and $T=1$,
+\[
+ \tfrac12\le c\le \exp(-1/2000)<1.
+\]
+All conclusions of Theorem~\ref{thm:main} hold. The plus percolation probability tends to zero as $\rho\downarrow c$.
+\end{corollary}
+The quantitative upper bound is proved in Section~\ref{sec:cloud}. Right continuity at $c$ follows because $\theta_\infty^{\NN}$ is the decreasing limit of continuous functions and is increasing in $\rho$.
+Part (i) applies, for instance, when $J(z)\le C(1+\lVert z\rVert_1)^{-2-\delta}$ for any $\delta>0$. No polynomial moment is needed.
+Section~\ref{sec:time} treats varying times and kernels. A nontrivial density transition for every kernel and every finite time is false even for some strictly positive exponentially decaying kernels.
+
+\medskip
+\noindent\textit{Relation to the source problem.}
+Alves, Amir, Baldasso and Teixeira \cite[Theorems 1.1--1.2 and Section 8]{AABT} studied fixed-time spin percolation, including nearest-neighbour Glauber dynamics. The paper \cite{S} proves subcritical exponential decay for the specific kernel and time of Corollary~\ref{cor:target}. It supplies the increasing random update, whole-site record comparison and decision tree used below. We include these steps to isolate the changes. We replace a Cauchy--Schwarz estimate on queried records by a Poisson insertion bound, apply sharpness to the matching graph, and treat criticality by a separate estimate on spatial correlations. The argument concerns the logistic update with finite $W$. In particular it does not address zero-temperature rules.
+
+\paragraph{Related work.} The dynamics is a Glauber dynamics in the sense of~\cite{Gla}; general background on spin systems and on percolation is in Liggett~\cite{Lig85} and Grimmett~\cite{Gri}.
+
+\section{Updates, local convergence and finite energy}\label{sec:construction}
+A record consists of one initial spin and the marked clock on $[0,T]$. Records are independent over sites. We recall the construction in \cite{S}, based on the Bernoulli race of \cite{DHKN}. At a ring generate independent trials. Each chooses a fair sign, a Poisson count of mean $W$, and that many independent displacements with law $J/W$. When $W=0$ there are no displacements. A trial succeeds if all sampled spins have its sign. Store all trials up to the first zero count inclusive, and output the sign of the first success. A zero count always succeeds. For fixed input spins and $W>0$, let $v$ be the fraction of $J$-mass carried by plus spins. The two success probabilities per trial are $\e^{-W(1-v)}/2$ and $\e^{-Wv}/2$, so the probability of plus output is $\ell(W(2v-1))$. Raising inputs can add plus successes and remove minus successes only. Thus each fixed mark is increasing in the inputs.
+
+Let $K(z)$ be the expected number of occurrences of $z$ in a stored mark. Each trial is reached independently of its contents, and the mean number stored is $\e^W$, so
+\[
+ K(z)=\e^W J(z),\qquad M=\sum_zK(z)=\e^WW.
+\]
+To compute a spin at a site and time, use the latest preceding ring and recursively compute all its stored inputs just before that ring. In the absence of a ring use the initial spin. For an upper bound count every strictly time-decreasing path of $j$ rings, whose first ring is at the queried site and each jump is a stored displacement, with multiplicity. The mean count, including the last jump, is $(TM)^j/j!$ by the Poisson factorial moment formula. Distinct times give distinct points even on revisits, and the simplex of decreasing times has volume $T^j/j!$. Hence at most $\e^{TM}$ records on average are needed per requested site. The same bound covers all possible start times in $[0,T]$ by allowing all first rings in that interval.
+
+This gives an infinite-volume construction. A fixed finite set of observations eventually agrees almost surely with the construction in increasing finite boxes with either exterior sign, since only finitely many records are needed. The argument applies also to deterministic initial states, with a common set of ancestors for all initial states. The time-$T$ law is a translation-equivariant factor of independent records, hence ergodic. Global spin reversal changes $\rho$ to $1-\rho$. For an increasing cylinder indicator, conditional on the marks and clocks its mean is a polynomial in $\rho$. By differentiation of the finite product its derivative is the sum of initial-spin pivotal probabilities, bounded by the number of ancestral records. This integrable bound proves continuous differentiability after averaging, with one-sided derivatives at the endpoints, and convergence of the finite-volume derivatives. Cylinder probabilities are continuous in $T$ as well, since an observed spin can change only at a ring at its own site.
+
+\begin{lemma}\label{lem:energy}
+At positive finite time, either spin value at a site has strictly positive conditional probability given all the other terminal spins, almost surely.
+\end{lemma}
+\begin{proof}
+Fix $x$. The expected number of rings at other sites with $x$ among their stored inputs is at most $TM$. Let $S<T$ be the last such time, or zero if there is none. Reveal all records except that at $x$, and reveal the initial spin and marked rings at $x$ through $S$. This determines all other terminal spins. The stopping boundary $S$ depends only on records off $x$, so the remaining marked process at $x$ is fresh conditional on this information. With probability $(T-S)\e^{-(T-S)}\e^{-W}/2>0$ it has just one ring and its first trial has zero count and the prescribed sign. Taking conditional expectations given all other terminal spins proves the claim.
+\end{proof}
+By iteration any prescribed finite spin pattern has positive conditional probability given its exterior, almost surely.
+
+\section{A summable revealment bound}\label{sec:sharp}
+Fix either graph $G$, write $\theta_n=\theta^G_n$, set $\theta_0=1$, and let $S_n=\sum_{i=0}^{n-1}\theta_i$. Work first in $B_R$, $R\ge n$, with exterior minus, and denote the one-arm indicator by $f$ and its mean by $\theta_{n,R}$. The finite process is dominated by the infinite process under the common marked construction.
+
+Let $I_x$ be the probability that resampling the whole record at $x$ changes $f$, and $D_x$ the probability that the initial spin at $x$ is pivotal. Conditional on all other records, the records at $x$ with no rings and spin held at minus or plus bracket every possible trajectory pointwise. This follows by chronological induction on the other rings. Thus resampling can matter only when the two extremes give different outcomes. On this event the initial spin is pivotal whenever $x$ has no ring. Independence gives
+\begin{equation}\label{eq:infl}
+ I_x\le\e^T D_x,\qquad \theta_{n,R}'=\sum_{x\in B_R}D_x .
+\end{equation}
+
+Choose $k$ uniformly from $1,\ldots,n$. Within $B_n$ explore to exhaustion all plus $G$-clusters meeting $\partial B_k$, by checking all spins there and then all neighbours of found plus vertices. Resolve each terminal-spin query by the backward construction, caching records. The result determines $f$ because every $G$-step changes sup radius by at most one. Write $Q_{k,y}$ for the logical query event that $y$ lies on the shell or has a neighbour connected by plus spins in $B_n$ to the shell. This increasing event covers queries even if some results are cached. With $d=|\lVert y\rVert_\infty-k|\ge2$, it requires an arm of length at least $d-1$ in sup radius from one of at most eight neighbours. By domination and translation invariance,
+\begin{equation}\label{eq:logical}
+ \sum_{k=1}^n\p(Q_{k,y})\le 3+16\sum_{i=1}^{n-1}\theta_i\le 16S_n .
+\end{equation}
+
+\begin{lemma}[Insertion estimate]\label{lem:insert}
+If $\rho\ge r>0$, every record has revealment probability at most $A_r S_n/n$, where
+\[
+ A_r=16\exp(TM\e^T/r).
+\]
+\end{lemma}
+\begin{proof}
+Fix $k,y$ and a sequence $v_0=y,\ldots,v_j=x$ in $B_R$. Let $N_v$ count strictly decreasing tuples of rings at $v_0,\ldots,v_{j-1}$, weighted by the product of the multiplicities of the jumps $v_{i+1}-v_i$ in the respective marks. When $j=0$ the empty tuple has weight one. By multivariate Poisson insertion \cite[Theorem 4.4]{LP}, $\E[\one_{Q_{k,y}}N_v]$ integrates the query probability after the specified marked rings are inserted into a fresh realization, times their jump multiplicities. For fixed insertions, hold every distinct site of $F=\{v_0,\ldots,v_{j-1}\}$ at plus throughout. By the same chronological comparison as in \eqref{eq:infl}, this dominates the modified process, regardless of the inserted marks. The frozen law is the original law conditional on every site of $F$ starting plus and having no ring. Hence the query probability after insertion is bounded above by
+\[
+ (\rho\e^{-T})^{-|F|}\p(Q_{k,y})\le (\e^T/r)^j\p(Q_{k,y}).
+\]
+Integrating the marks and times gives
+\[
+ \E[\one_{Q_{k,y}}N_v]\le
+ \p(Q_{k,y})\frac{(T\e^T/r)^j}{j!}
+ \prod_{i=0}^{j-1}K(v_{i+1}-v_i).
+\]
+Repeated sites cause no issue because the times are distinct. Reading $x$ requires a query and such a path. Sum the bound over $v,j$ and $y$, then average over $k$. By \eqref{eq:logical} we may replace each averaged query probability by $16S_n/n$. With $x$ fixed the sum of jump weights for length $j$ is at most $M^j$, by allowing all earlier vertices in $\Z^2$. This proves the assertion.
+\end{proof}
+
+The product-space decision-tree inequality of \cite{OSSS} gives
+\[
+ 2\theta_{n,R}(1-\theta_{n,R})\le\sum_x\delta_x I_x,
+\]
+where $\delta_x$ is revealment. To see this normalization for general records, run the tree on the original input. In a separate copy initially equal to it replace the read coordinates in order by independent fresh ones. The transcript records only the original tree run and its random seed. Conditional on this transcript before a step, the separate copy has product law, since the unread coordinates retain their original product law. Thus the probability of changing the output at that step is the influence of the next coordinate. At termination the separate copy has product law conditional on the whole transcript, which determines the original output. A union bound proves the inequality, also after randomizing the tree.
+
+By \eqref{eq:infl}, Lemma~\ref{lem:insert} and the convergence in Section~\ref{sec:construction},
+\[
+ \theta_n'\ge \frac{2n}{\e^T A_r S_n}\theta_n(1-\theta_n),\qquad \rho\in[r,1].
+\]
+A last ring with first trial empty and negative forces the origin minus with probability $\alpha=(1-\e^{-T})\e^{-W}/2$. Similarly forcing a fixed path plus gives $\theta_n>0$. Thus, with $b=2\alpha/(\e^T A_r)$,
+\begin{equation}\label{eq:di}
+ (\log\theta_n)'\ge b n/S_n.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(i)}]
+We give the integration step of the decision-tree method \cite{DRT}. Suppose $0<r<c_G$. Set $H_n=(\log n)^{-1}\sum_{j=1}^n\theta_j/j$ for $n\ge2$. Then $H_n(\rho)\to\theta_\infty(\rho)$ and
+\[
+ H_n'\ge\frac b{\log n}\sum_{j=1}^n\frac{\theta_j}{S_j}
+ \ge b\frac{\log S_{n+1}}{\log n},
+\]
+using $S_1=1$ and $\log(1+x)\le x$. Choose $r<v<s<t<c_G$. Integration from $s$ to $t$ and monotonicity give
+$b(t-s)\log S_{n+1}(s)/\log n\le H_n(t)-H_n(s)\to0$. Thus $S_n(s)\le\sqrt n$ eventually. Equation~\eqref{eq:di} from $v$ to $s$ gives $\theta_n(v)\le\exp(-b(s-v)\sqrt n)$ eventually, so $S_\infty(v)<\infty$. From $r$ to $v$ it now gives
+\[
+ \theta_n(r)\le\exp\left(-\frac{b(v-r)}{S_\infty(v)}n\right)\qquad(n\ge1).
+\]
+Density zero follows by domination whenever $c_G>0$.
+\end{proof}
+
+\section{A spatial mixing bound independent of the size of the sets}\label{sec:mix}
+All distances in this section are sup distances. For a fixed $T_0>0$, put
+\[
+ \epsilon=\ell(-W),\qquad
+ H=\left(1+W/2+W^2/(4\epsilon)\right)\delta_0+J/2,
+ \qquad
+ U=\sum_{j\ge0}\frac{T_0^j}{j!}H^{*(j+1)} ,
+\]
+where powers denote convolution. In particular $\|U\|_1=\|H\|_1\exp(T_0\|H\|_1)<\infty$. Define
+\[
+ \xi(R)=\min\left\{1,\ 2\left(\frac{T_0+1/4}{\epsilon}
+ \sum_{\lVert z\rVert_\infty\ge R} U(z)\right)^{1/2}\right\}.
+\]
+\begin{proposition}\label{prop:mix}
+For $0\le T\le T_0$, $0\le\rho\le1$, the law $\mu_{\rho,T}$ is positively associated. If $f,g$ are functions of the terminal spins on finite sets $A,B$ at distance at least $2R$, $R>0$, then
+\[
+ |\Cov(f,g)|\le \xi(R)\sqrt{\Var(f)\Var(g)}.
+\]
+In particular $\xi(R)\to0$ independently of the cardinalities of $A,B$.
+\end{proposition}
+\begin{proof}
+First work in a finite box $\Lambda$ containing both supports, with any fixed exterior. Write $\sigma^x$ for the spin flip at $x$ and $\sigma^{x,\pm}$ for setting that spin. For a function $h$ put
+\[
+ \Delta_x h=h(\sigma^{x,+})-h(\sigma^{x,-}),\qquad
+ \nabla_x h=h(\sigma^x)-h(\sigma).
+\]
+With $r_x$ the rate of flipping the current spin, $\epsilon\le r_x\le1$ and the generator is $L=\sum_xL_x$, where
+\[
+ L_x h=r_x\nabla_x h=(p_x-\one_{\{\sigma_x=+1\}})\Delta_xh.
+\]
+For $u_s=P_{T-s}f$, $v_s=P_{T-s}g$ with $P_t=\exp(tL)$, both solve $(\partial_s+L)u_s=0$. In expectations, space functions at time $s$ are evaluated at $\sigma_s$. Differentiating $\E[u_s v_s]$ and using the product rule for $L$ gives
+\begin{equation}\label{eq:cov}
+ \Cov(f,g)=\Cov(u_0,v_0)+\int_0^T\sum_x\E[r_x\nabla_xu_s\nabla_xv_s]\,ds.
+\end{equation}
+For increasing $f,g$, $u_s,v_s$ are increasing by attractiveness, the integrand is nonnegative, and the initial covariance is nonnegative by independence and association of product measures. This proves association in finite volume and for cylinders in the limit. It extends to increasing measurable events, for instance by inner approximation by compact sets, taking their increasing hulls and approximating these closed increasing sets from above by increasing cylinders.
+
+Let $a_x(s)=\E[(\Delta_xu_s)^2]$. With $g=f$, \eqref{eq:cov} implies
+\begin{equation}\label{eq:budget}
+ \int_0^T\sum_x a_x(s)\,ds\le\epsilon^{-1}\Var(f).
+\end{equation}
+We next control where this variance can arise. Suppress $s$ and put $d=\Delta_x u$. The identities
+\[
+ \Delta_xL_xu=-d,\quad L_xd=0,\quad
+ \Delta_xL_yu=L_y d+(\Delta_x p_y)(\Delta_yu)(\sigma^x)\quad(y\ne x)
+\]
+follow by writing the two endpoint values of $L_yu$. The flipped argument in the last term accounts for evaluating $L_y d$ at the current configuration. Differentiating the mean of $d^2$ gives
+\[
+ a'_x=2a_x+\sum_{y\ne x}\E\left[
+ r_y(\nabla_y d)^2-2d(\Delta_x p_y)(\Delta_yu)(\sigma^x)\right].
+\]
+Write $j=J(x-y)$, so $|\Delta_x p_y|\le j/2$ by the logistic derivative bound. Since $|(\Delta_yu)(\sigma^x)-\Delta_yu|=|\nabla_y d|$, the expression inside the expectation is at least
+\[
+ \epsilon(\nabla_y d)^2-j|d|(|\Delta_yu|+|\nabla_y d|)
+ \ge -\frac{j}{2}\big(d^2+(\Delta_yu)^2\big)-\frac{j^2}{4\epsilon}d^2 .
+\]
+It follows that $a'_x\ge-\sum_{y\in\Lambda}H(x-y)a_y$.
+
+Set $E=\Lambda\setminus A$ and let $M_0=H_{EE}$, $N=H_{EA}$ be blocks of the matrix $H(x-y)$. On $E$ the terminal vector $a_E(T)$ is zero. Integrating the derivative of $\exp((t-s)M_0)a_E(t)$ and using entrywise nonnegativity yields
+\[
+ a_E(s)\le\int_s^T \exp((t-s)M_0)N a_A(t)\,dt .
+\]
+Each entry of $M_0^jN$ is bounded by the corresponding unrestricted convolution power $H^{*(j+1)}$. Hence, for all $s\in[0,T]$, by \eqref{eq:budget},
+\begin{equation}\label{eq:far}
+ \sum_{\dist(x,A)\ge R} a_x(s)
+ \le\epsilon^{-1}\Var(f)\sum_{\lVert z\rVert_\infty\ge R} U(z).
+\end{equation}
+
+For the initial covariance in \eqref{eq:cov}, reveal initial spins in a fixed order. Denote the Doob differences of $u_0$ by $d_x^f$. Independence gives
+\[
+ d_x^f=(\one_{\{\sigma_0(x)=+1\}}-\rho)\E[\Delta_x u_0\mid\text{earlier spins}],
+ \qquad \E[(d_x^f)^2]\le a_x(0)/4 .
+\]
+Define $w_x^f=\E[(d_x^f)^2]+\int_0^T\E[r_x(\nabla_xu_s)^2]ds$. Orthogonality and \eqref{eq:cov} show that $\sum_x w_x^f=\Var(f)$, and that $|\Cov(f,g)|\le\sum_x\sqrt{w_x^f w_x^g}$. Since $r_x\le1$, \eqref{eq:far} gives
+\[
+ \sum_{\dist(x,A)\ge R}w_x^f\le
+ \frac{T_0+1/4}{\epsilon}\Var(f)\sum_{\lVert z\rVert_\infty\ge R}U(z).
+\]
+Apply Cauchy--Schwarz separately on that set and its complement, which is at distance at least $R$ from $B$. This gives the claimed bound after using also the ordinary covariance inequality. Local convergence finishes the proof.
+\end{proof}
+
+\section{Matching paths and the two thresholds}
+We recall a rectangle fact with the boundary convention used throughout.
+\begin{lemma}\label{lem:rect}
+In a lattice rectangle $[1,m]\times[1,n]$, exactly one of a horizontal plus nearest-neighbour crossing and a vertical minus star crossing occurs.
+\end{lemma}
+\begin{proof}
+Draw sites as unit cells. Add a marked column at $x=0$, and mark every plus cell reachable from it by side steps through plus cells. In the absence of a plus crossing the rightmost column is unmarked. Draw shared sides separating marked and unmarked cells. Interior corners have even degree by counting cyclic changes of mark. There are no endpoints on the left and right boundary. On each of the bottom and top there is an odd number of degree-one endpoints, since the corresponding row starts marked and ends unmarked. Thus some component meets both sides. Along a bottom-to-top edge path in it, the incident unmarked cells are minus by reachability and consecutive ones coincide or share a corner.
+
+Conversely, draw paths by segments between sites. A left-to-right path and a bottom-to-top path in the rectangle must intersect by planar separation. For a nearest-neighbour segment and a star segment such an intersection includes a common lattice endpoint, since a diagonal has its interior strictly inside a unit lattice face. This excludes simultaneous crossings of the two colours.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(ii)}]
+Ergodicity, association and finite energy were established above. Thus the hypotheses of Carstens' noncoexistence theorem \cite[Corollary 1]{Car} hold with minus coded as 1 and plus as 0. Association is preserved by reversing all spins because two decreasing functions are positively correlated as well. Thus plus nearest-neighbour and minus star percolation cannot occur together. This step requires no rotational invariance. If $c<\rho<1-\cstar$, the two clusters would coexist almost surely by spin reversal, monotonicity and ergodicity. Hence $c+\cstar\ge1$.
+
+If $1-\cstar<\rho<c$, both arms have exponential decay by part (i), applied after spin reversal for the minus arm. A crossing of a square of side length $n$ in either colour requires one of at most $n+1$ arms of radius $n$ from the starting side. This contradicts Lemma~\ref{lem:rect} as $n\to\infty$. Thus $c+\cstar=1$, and $c\ge1/2$ since $\cstar\le c$.
+
+For $\rho>c$ we have $1-\rho<\cstar$, proving the minus star arm estimate. A horizontal plus crossing of $[n,2n]\times[0,n]$ gives the desired annulus connection. Its failure costs at most $(n+1)\e^{-an}$ by the lemma and a union bound over the bottom row. This is at most $\e^{-an/2}$ eventually. Reducing the positive exponent covers small $n$, since a fixed plus path always has positive probability.
+\end{proof}
+
+\begin{remark}
+For rectangles of any fixed aspect ratio, the same argument bounds the probability of a failed plus crossing above $c$, or of a successful one below $c$, by $C\e^{-an}$ with $a>0$ at linear scale $n$. In particular the subcritical probability of a plus path from $B_n$ to $\partial B_{2n}$ is at most $|\partial B_n|\theta_n^{\NN}$.
+\end{remark}
+
+\begin{corollary}\label{cor:uniform}
+For $c<r\le1$ there are $C,b>0$ such that, uniformly for $\rho\in[r,1]$,
+\[
+ 0\le\theta_n^{\NN}(\rho)-\theta_\infty^{\NN}(\rho)\le C\e^{-bn}.
+\]
+In particular $\theta_\infty^{\NN}$ is continuous above $c$, and under $D_4$ symmetry it is continuous on $[0,1]$.
+\end{corollary}
+\begin{proof}
+For integer $m\ge1$, require long plus crossings of the four strips obtained by rotating $[m,2m]\times[-2m,2m]$ through multiples of $\pi/2$. Adjacent crossings meet in the corner squares by planar separation. They form a connected union meeting every plus path from zero to $\partial B_{2m}$, since such a path crosses one strip in its short direction. Also require a horizontal plus crossing of $[m,4m]\times[-m,m]$. This meets the right-hand vertical crossings at both scales $m$ and $2m$. If the requirements hold at every scale $2^jm$, $j\ge0$, an arm to $2m$ extends to an infinite cluster. Each scale $k$ fails with probability at most $C_0 k\e^{-a k}$ by Lemma~\ref{lem:rect} and minus star arm decay at $r$, using monotonicity. Sum over scales starting at $m=\lfloor n/2\rfloor$ for $n\ge2$ and enlarge the constant for $n=1$. Uniform convergence gives continuity above $c$. With square symmetries, part (iii) gives zero at $c$, and upper semicontinuity gives continuity there.
+\end{proof}
+
+\section{Criticality with square symmetries}\label{sec:crit}
+Assume $D_4$ invariance for this section and write $+$ for plus nearest-neighbour paths and $-$ for minus star paths. Let $r_n^\pm$ be the probabilities of horizontal (short-direction) crossings in $[-n,n]\times[-3n,3n]$, and $h_n^\pm$ those of horizontal (long-direction) crossings in $[-3n,3n]\times[-n,n]$. Lemma~\ref{lem:rect} and rotations give
+\begin{equation}\label{eq:rsw}
+ h_n^+=1-r_n^-,\qquad h_n^-=1-r_n^+,\qquad h_n^+\ge\psi(r_n^+).
+\end{equation}
+The last inequality is Theorem 1 of K\"ohler-Schindler and Tassion \cite{KST} with aspect ratio three, where $\psi$ is an increasing homeomorphism of $[0,1]$. Indeed opening a square-lattice bond exactly when its two endpoints are plus preserves invariance and positive association, and the bond and site crossings agree. We apply no RSW theorem to a graph with crossing diagonals.
+
+If either colour percolates, ergodicity implies that $B_n$ meets an infinite cluster of that colour with probability tending to one. A path from $B_n$ to $\partial B_{3n}$ crosses one of $[n,3n]\times[-3n,3n]$ and its three rotations in the short direction, by the first side hit and the last preceding visit to the corresponding inner line. Association of the four failures gives
+\[
+ (1-r_n^\pm)^4\le\p(B_n\text{ misses all infinite clusters of the indicated colour}).
+\]
+Consequently $r_n^\pm\to1$ for the percolating colour. By \eqref{eq:rsw}, $r_n^\mp\to0$ for the other one. For minus percolation the inference uses $h_n^+\to0$ and invertibility of $\psi$.
+
+\begin{lemma}[Finite-size recursion]\label{lem:fs}
+Fix $T_0>0$. For either colour, writing $r_n$ for its short crossing probability, uniformly in density and $T\le T_0$,
+\begin{equation}\label{eq:renorm}
+ r_{4n}\le L^2 r_n^2+\xi(2n),\qquad L=50.
+\end{equation}
+In particular, take $d=1/(4L^2)$ and any $N$ with $\xi(2N)\le d/2$. If $n\ge N$ and $r_n<d$, then $r_{4^j n}<d$ for all $j\ge0$.
+\end{lemma}
+\begin{proof}
+A scale-$4n$ crossing entails crossings of the slabs with horizontal spans $[-4n,-2n]$ and $[2n,4n]$ and common vertical span $[-12n,12n]$. Each crossing has a subpath between the two vertical sides staying within that slab. If the subpath has vertical span at most $3n$, round its lowest ordinate down to a multiple of $n$. A window with that bottom and height $6n$ contains the subpath. Otherwise round the lowest ordinate up to a multiple of $n$. The subpath crosses a vertical interval of height $2n$ above this level, giving a vertical crossing in a window of width $6n$ containing the slab's horizontal span. In each case there are at most 25 possible levels, and the relevant window event has probability $r_n$. Thus a slab is crossed with probability at most $50r_n$. Apply Proposition~\ref{prop:mix} to the two slab events themselves, whose supports are separated by $4n$. This proves \eqref{eq:renorm}. The final assertion follows by induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(iii)}]
+At $\rho=c$, necessarily $r_n^-\ge d$ for all $n\ge N$. Indeed, a strict reverse inequality persists under a small density decrease, since $c\ge1/2$ and the event is finite. At that lower density it would persist along the scales $4^jn$ by Lemma~\ref{lem:fs}. But part (i) implies $h_m^+\to0$ there, so $r_m^-\to1$, a contradiction. By the implication following \eqref{eq:rsw} plus cannot percolate at $c$.
+
+When $c<1$, the same proof with a slight density increase and part (ii) gives $r_n^+\ge d$ at $c$ for $n\ge N$. Thus neither colour percolates there. The finitely many smaller sizes have strictly positive crossing probabilities by Lemma~\ref{lem:energy}. At aspect three, \eqref{eq:rsw} bounds $h_n^+$ from below by $\psi(r_n^+)$ and $h_n^-$ from below by $1-\psi^{-1}(1-r_n^-)$. For any integer aspect $k\ge3$, replace $3$ by $k$ in \eqref{eq:rsw}. The short-direction probabilities only increase by enlarging the transverse span, so both long-direction probabilities have a uniform positive lower bound depending on $k$. The complementary direction gives the corresponding upper bounds. Rectangles of other fixed positive aspect ratios follow by containment and restriction of crossings. More explicitly, fit a horizontal crossing window with half-height $\lfloor H/2\rfloor$ inside the vertical span of height $H$, and extend its horizontal span to $2k\lfloor H/2\rfloor$ to contain the target width. Choose $k$ large enough for the bounded ratio, translate the window, and restrict a crossing to the target width. Apply the same reasoning to the complementary vertical crossing. The finitely many sizes with either span below two follow from finite energy.
+\end{proof}
+
+\begin{corollary}\label{cor:arms}
+At an interior critical density with $D_4$ symmetry both arm probabilities have a lower bound $c_1/n$. If $\sum_z J(z)(1+\|z\|_\infty)^s<\infty$ for some $s>0$, they also have an upper bound $C n^{-c_2}$ for some $c_2>0$.
+\end{corollary}
+\begin{proof}
+A square crossing gives the lower bound by a union bound on its initial side. For the upper bound use the four strips between $B_{2n}$ and $\partial B_{6n}$ as in the preceding argument. The intersection of their short-crossing failures has probability at least a fixed $b>0$, by association and the upper bounds just proved. This event precludes an arm from zero to $\partial B_{6n}$. It is supported at distance at least $n$ from $B_n$. If $a_n$ denotes the arm probability for either colour, Proposition~\ref{prop:mix} gives
+\[
+ a_{6n}\le (1-b)a_n+\xi(n/2).
+\]
+The weight $(1+\|z\|_\infty)^s$ is submultiplicative, so $U$ has the same finite moment by its convolution series. Thus $\xi(n/2)=O(n^{-s/2})$. Choose $0<c_2<s/2$ with $(1-b)6^{c_2}<1$, iterate on powers of six and use monotonicity in radius.
+\end{proof}
+
+\section{An explicit criterion for the motivating kernel}\label{sec:cloud}
+\begin{proposition}\label{prop:cloud}
+Let $m=\e^{2T}$. If $W>0$ and $\lambda>0$ satisfy
+\begin{equation}\label{eq:cloud}
+ 9\big(\lambda+T\ell(-W)\big)(2m^2-m)<1,
+\end{equation}
+then $c\le\e^{-\lambda}$.
+\end{proposition}
+\begin{proof}
+At $\rho=\e^{-\lambda}$, initialize minus sites by placing independent Poisson counts of seeds with mean $\lambda$ and taking sites with a seed. Write $s$ for the fraction of interaction mass on minus sites. The rate of a plus-to-minus flip is $q(s)=\ell(W(2s-1))\le q(0)+2s$. Indeed it is convex on $[0,1/2]$ with chord slope at most one, and $2s\ge1$ for $s\ge1/2$.
+
+In a finite box with plus exterior, dominate the minus spins by permanent infections beginning from the seeds. Add infections at rate $q(0)$ per site. From each infected site send infections at rate two with displacement law $J(-z)/W$. The incoming intensity at an uninfected site is at least its minus birth rate. Thinning at such sites and running the original flip rates at already infected sites gives the coupling, with recoveries allowed only in the spin system.
+
+Dominate in turn by independent branching walks, one per initial seed and one per spontaneous arrival. A particle stays put and produces children at rate two with the indicated displacement law. For the coupling use the particle first reaching each newly infected site as its representative. Its future offspring supply that site's outgoing infection process, by independent increments, and all other offspring can only enlarge the union. Extend every walk to duration $T$ and include all seeds on the whole lattice. This gives independent Poisson counts of mean $\eta=\lambda+Tq(0)$ at each site with independent translated finite particle sets $G$. We use the sets of particle locations themselves, which need not be connected. Their cardinality is at most the final population $Y$. The pure birth process with rate $2j$ at size $j$ has
+\[
+ \p(Y=j)=m^{-1}(1-m^{-1})^{j-1},\quad j\ge1,\qquad \E Y^2=2m^2-m,
+\]
+as follows by substitution into the forward equations.
+
+Two seeds are adjacent if their translated sets are at sup distance at most one. Each vertex connected to zero by a star path in the union lies in the last set of a simple chain of seeds starting with a set covering zero. Indeed choose covering sets along the path, then delete loops in the chain. For a prescribed ordered list of $j$ unshifted sets there are at most $|G_1|$ choices of the first translation and then at most $9|G_i||G_{i+1}|$ choices at each next step. Weight each chain by $|G_j|$ to count possible endpoints. The Poisson factorial moment formula, allowing distinct seeds at the same site, bounds the expected total weight over chains of length $j$ by
+\[
+ 9^{j-1}\eta^j (\E |G|^2)^j.
+\]
+This is summable by \eqref{eq:cloud}, so the expected size of the star cluster through zero in the union is finite. The same bound holds for the minus star cluster in the spin field, first for connections in a fixed box by local convergence and then without restriction by monotone convergence. Hence minus star percolation is absent, implying $\cstar\ge1-\e^{-\lambda}$ by spin reversal. The threshold identity proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:target}]
+Here $W=4\sum_{j\ge1}j2^{-j}=8$. Since $7.25<\e^2<8$ by its series, $\ell(-8)<1/2700$ and $2\e^4-\e^2<120$. Hence the left side of \eqref{eq:cloud} with $T=1$ and $\lambda=1/2000$ is less than
+$9(1/2000+1/2700)120=0.94$.
+\end{proof}
+
+\section{Dependence on interaction and time}\label{sec:time}
+Write $c_J(T)$ to show the dependence. We give a characterization by finite rectangle probabilities for general $J$, followed by explicit parameter regimes. Denote by $\bar r_n^-$ the larger of the two short-direction minus star crossing probabilities of the $2n$ by $6n$ rectangle and its quarter-turn, at density one. Define $\bar r_n^+$ analogously for plus nearest-neighbour paths.
+\begin{theorem}\label{thm:time}
+For every fixed summable kernel there is $T_*\in(0,\infty]$ such that $c_J(T)<1$ exactly for $0<T<T_*$. For any $T_0\ge T$ use $N,d$ from Lemma~\ref{lem:fs}. Then
+\begin{equation}\label{eq:test}
+ T<T_*\qquad\Longleftrightarrow\qquad
+ \bar r_n^-<d\text{ for some } n\ge N.
+\end{equation}
+At $T>T_*$ plus nearest-neighbour arms decay exponentially uniformly over initial densities, including density one. If $T_*<\infty$ and $J$ has $D_4$ symmetry, at time $T_*$ from all plus neither colour percolates, and both have nondegenerate rectangle crossing probabilities at each fixed aspect ratio.
+\end{theorem}
+\begin{proof}
+Let $\pi_p$ denote independent spins of density $p$ and $\preceq$ stochastic order. Using independent uniforms for resets in finite volume and comparing to constant reset probabilities $\epsilon=\ell(-W)$ and $1-\epsilon$ gives
+\begin{equation}\label{eq:sand}
+ \pi_{\rho\e^{-t}+\epsilon(1-\e^{-t})}\preceq
+ \mu_{\rho,t}\preceq \pi_{\rho\e^{-t}+(1-\epsilon)(1-\e^{-t})}.
+\end{equation}
+The comparison passes to infinite volume and can be followed by any common time interval by attractiveness. Thus if some $\rho<1$ gives percolation at time $T$, a density below one gives percolation at each earlier time, by using the upper bound at the time difference. This is also true at slightly later times, by first evolving a density below one for a small time for which the lower bound still dominates $\pi_\rho$. Small positive times belong to this set, since the independent site critical probability $\pc$ on the square lattice is below one. This proves the interval assertion.
+
+For $T<T_*$, part (ii) of Theorem~\ref{thm:main} at $\rho=1$ implies $\bar r_n^-\to0$. Conversely, the recursion \eqref{eq:renorm} holds without square symmetries for the maximum of the two oriented probabilities, by the identical slab argument in both directions. If the test holds, it persists at some density strictly below one, and all the corresponding geometric scales there have short minus probabilities below $d$. If $c_J(T)=1$, plus crossings would vanish there by part (i), contradicting Lemma~\ref{lem:rect}. This proves \eqref{eq:test}.
+
+For $T>T_*$, choose $T_*<t<T$. The upper bound in \eqref{eq:sand} after time $T-t$ has density strictly below one even from all plus. At time $t$, $c_J(t)=1$, so Theorem~\ref{thm:main}(i) for that upper density proves the desired exponential bound. With square symmetries and $T_*<\infty$, at $T_*$ from all plus, $r_n^-\ge d$ for $n\ge N$ by \eqref{eq:test}. We also have $r_n^+\ge d$, since any strict reverse inequality persists at a slightly earlier time by continuity and then at all geometric scales by the same recursion. This would contradict part (ii) at that earlier time. Here use a single $T_0\ge T_*$ throughout. The final assertions follow as in Section~\ref{sec:crit}.
+\end{proof}
+
+\begin{corollary}\label{cor:temp}
+Let $\pc$ be the independent nearest-neighbour site threshold on $\Z^2$. Then
+\[
+ T_*\ge\log\frac{1-\epsilon}{\pc-\epsilon},
+ \qquad
+ T_*\le \log\frac{\epsilon}{\pc-1+\epsilon}\quad
+ \text{if }\ell(W)<\pc .
+\]
+At $W=0$ these bounds agree. In particular some strictly positive exponentially decaying kernels have a finite $T_*$.
+\end{corollary}
+\begin{proof}
+We use $1/2<\pc<1$ (see \cite{BE} for the strict lower bound and the standard Peierls argument for the upper bound). The first estimate is the condition that the lower density at $\rho=1$ in \eqref{eq:sand} exceed $\pc$, which then persists at some $\rho<1$. For the second use that the upper density at $\rho=1$ eventually drops below $\pc$. Any fixed positive summable exponential profile scaled down sufficiently has $\ell(W)<\pc$.
+\end{proof}
+
+\begin{proposition}[Stability of the threshold]\label{prop:lip}
+For either graph, two admissible kernels $J,K$ and two positive times $T,S$, writing $t=\min\{S,T\}$,
+\[
+ |c_G(J,T)-c_G(K,S)|
+ \le |\e^T-\e^S|+\tfrac14(\e^t-1)\|J-K\|_1 .
+\]
+\end{proposition}
+\begin{proof}
+Work in a finite box with fixed exterior and let $F=\pi_\rho P_T f$ for an increasing terminal indicator. Let $D_x$ be the initial pivotal probability. For $0\le s\le T$,
+\[
+ 0\le\pi_\rho P_s\Delta_x P_{T-s}f\le\e^s D_x .
+\]
+Indeed the middle term is the probability of different outcomes after forcing the two opposite values at $x$ at time $s$ and using common future marks. Fix all randomness except the initial spin and marked rings of $x$ through $s$. The histories holding $x$ constant at either extreme up to $s$ bracket the forced configurations, including all other sites. If the extremes differ in outcome, $x$ is initially pivotal whenever it has no ring through $s$. This proves the estimate.
+At $s=T$, $|Lf|\le\sum_x\Delta_x f$ gives $|\partial_T F|\le\e^T\partial_\rho F$. Along $J_u=(1-u)J+uK$, the finite-matrix Duhamel formula gives
+\[
+ |\partial_u F|\le\frac{\|K-J\|_1}{4}
+ \int_0^T\sum_x\pi_\rho P_s\Delta_x P_{T-s}f\,ds
+ \le\frac{\|K-J\|_1}{4}(\e^T-1)\partial_\rho F,
+\]
+since $\dot L h=\sum_x \dot p_x\Delta_x h$ and $|\dot p_x|\le\|K-J\|_1/4$. Change time to $t$, interpolate the kernels, then change time to $S$, increasing density at the respective bounding rates. With $D$ the stated total cost, this proves $F_{J,T}(\rho)\le F_{K,S}(\rho+D)$ whenever $\rho+D\le1$. Take first the volume limit and then the radius limit for arms. If $c_G(J,T)+D<1$, let $\rho$ decrease to that threshold from above to obtain $c_G(K,S)\le c_G(J,T)+D$. Otherwise this last inequality is automatic. Interchanging roles finishes.
+\end{proof}
+
+\section{Equilibrium comparisons and temperature regimes}\label{sec:equil}
+Here $J$ is even. In a finite box $\Lambda$ with exterior plus, the stationary law of the dynamics has weight
+\[
+ \exp\left(\frac12\sum_{\{x,y\}}J(y-x)\sigma_x\sigma_y\right),
+\]
+with each unordered pair meeting $\Lambda$ counted once. Indeed the one-site conditional law is exactly the logistic update. The chain is irreducible and converges to this equilibrium. Write $p_0=\ell(W)<1$. Each conditional plus probability is at most $p_0$, also when only some other spins are revealed. Sequential exposure therefore couples equilibrium below $\pi_{p_0}$. Attractiveness preserves this domination under the dynamics with the same plus boundary. For every fixed increasing local event, any uniform equilibrium lower bound along growing boxes thus transfers to $\mu_{p_0,T}$ for every finite $T$ by local convergence.
+
+For clarity, the needed random-cluster comparison can be read directly from the finite weight. Identify the exterior as one fixed plus vertex. Keep any desired finite collection of edges separately and combine remaining parallel edges to that vertex by adding their interaction weights. An edge with weight $a$ gives, up to a constant, the factor
+\[
+ (1-p)+p\one_{\{\sigma_x=\sigma_y\}},\qquad p=1-\e^{-a}.
+\]
+Expanding and summing spins gives a random edge set with product weights times $2^k$, where $k$ counts components disjoint from the fixed vertex. Conditional on the edges, these components receive independent fair colours and the fixed component is plus. A single edge conditional opening probability is $p$ if its endpoints are already connected, and $p/(2-p)=\tanh(a/2)$ otherwise. In particular the edge set dominates independent edges at the latter probabilities by sequential exposure. It is also increasing in the edge parameters and any extra identifications of vertices. This follows by coupling the single-edge heat baths in order using the two conditional probabilities and passing to stationarity.
+
+\begin{theorem}\label{thm:large}
+Suppose $J=\beta J_0$ where $J_0$ is even, nonnegative and summable, and $J_0(u)J_0(v)>0$ for two nonparallel vectors. For all sufficiently large finite $\beta$, $c_J(T)\le\ell(W)<1$ for every finite $T$. In particular $T_*=\infty$.
+\end{theorem}
+\begin{proof}
+Keep all edges of steps $\pm u,\pm v$ meeting the finite box separately, and use the independent lower coupling just described. Extend these independent edges to the whole plane at the same two probabilities. Every site in the box belonging to an infinite independent component is plus, by following a path to its first exit from the box.
+
+Let $m=|\det(u,v)|$ and tile by $C_i=mi+\{0,\ldots,m-1\}^2$, $i\in\Z^2$. Both $me_1$ and $me_2$ are integer linear combinations of $u,v$ by the adjugate formula. Fix paths with steps $\pm u,\pm v$ from zero to each. Call the coarse bond from $i$ to $i+e_j$ good if the corresponding path translated to every starting site of $C_i$ consists entirely of open independent edges. The maximum probability $q$ of a bad bond tends to zero as $\beta\to\infty$. Each bond's finite list of underlying edges overlaps at most $D$ other lists for a fixed $D$.
+
+If the good cluster of the origin cell is finite there is a simple surrounding dual circuit of bad bonds. Indeed the boundary of the union of unit coarse squares centred at its sites is an even-degree graph of dual edges crossing bad bonds. It decomposes into circuits, one of which surrounds zero by parity on a horizontal ray. A given length-$k$ circuit has probability at most $q^{k/(D+1)}$ of being bad, by greedily selecting bonds with disjoint lists. There are at most $O(k3^k)$ candidates by rooting at a crossing of the positive horizontal ray at distance at most $k$. Their summed bound is below $1/2$ for sufficiently large $\beta$. Along an infinite simple good path from the origin cell, every fixed offset traces an unbounded open walk, so every site of those cells lying in the box is plus. Their unrestricted union is nearest-neighbour connected and supplies paths stopped upon reaching any inner radius. Thus each fixed origin arm has equilibrium probability at least $1/2$ for every sufficiently large box. Transfer to $\mu_{p_0,T}$ and send the radius to infinity.
+\end{proof}
+
+\subsection{The nearest-neighbour time question}
+To use the conventional Ising inverse temperature, set $J(z)=2\beta$ for $\lVert z\rVert_1=1$ and zero otherwise. Each unoriented nearest-neighbour bond then contributes $\beta\sigma_x\sigma_y$ to the log Gibbs weight. This special case gives a more specific conclusion about the time regimes discussed in \cite[Remark 1]{AABT}.
+\begin{theorem}\label{thm:ising}
+Let $\beta_{\rm I}=\tfrac12\log(1+\sqrt2)$ denote the square-lattice Ising critical inverse temperature. Then
+\[
+ T_*<\infty\quad(0\le\beta<\beta_{\rm I}),\qquad
+ T_*=\infty\quad(\beta_{\rm I}\le\beta<\infty).
+\]
+In the second regime $c_J(T)\le\ell(8\beta)<1$ for every finite $T$.
+\end{theorem}
+\begin{proof}
+For $\beta\ge\beta_{\rm I}$ the FK edge parameter $1-\e^{-2\beta}$ is at least $\sqrt2/(1+\sqrt2)$. By the critical FK-Ising rectangle theorem \cite[Theorem 1.1]{DHN}, crossings of the square $[0,n]^2$ have probability at least a constant $a>0$ under critical free conditions, uniformly in $n$. In a larger plus-boundary box, condition on edges outside this square's edge set. They induce a partition identifying some boundary vertices. By the monotonicity established above, the probability of a crossing by actual edges in the square is at least $a$. Select one crossing based on the edges alone. Its cluster receives plus colour with probability at least $1/2$. Transfer this spin crossing bound to $\mu_{p_0,T}$ with $p_0=\ell(8\beta)$. A union bound and translation invariance imply $\theta_n^{\NN}(p_0)\ge a/[2(n+1)]$. Theorem~\ref{thm:main}(i) forces $c_J(T)\le p_0$.
+
+For $\beta=0$ use Corollary~\ref{cor:temp}. Fix $0<\beta<\beta_{\rm I}$ and let $\nu$ be the unique infinite-volume zero-field Gibbs law. Higuchi's theorem \cite[Theorem 1(ii) and the strict inequality preceding it]{Hig} gives $\E_\nu|C_0^+|<\infty$ for the nearest-neighbour plus cluster. Write $A_n$ for a plus connection from $B_n$ to $\partial B_{2n}$ within $B_{2n}$. Then
+\[
+ \nu(A_n)\le 8n\,\nu(|C_0^+|\ge n+1)=o(1),
+\]
+since $n\one_{\{|C_0^+|\ge n+1\}}$ is dominated by the integrable cluster size and tends to zero.
+
+The plus-boundary Gibbs law in $B_{3n}$ also gives $A_n$ probability tending to zero. To see this, condition the infinite Gibbs law on its exterior and couple its interior monotonically below the plus-boundary law, using the attractive finite-box dynamics at stationarity. For $x\in B_{2n}$ both single-site plus probabilities lie between the two fixed-sign boundary probabilities on the shell around $x+B_{\lfloor n/2\rfloor}$, by the spatial Markov property and monotonicity. Their difference is at most $C\exp(-b\lfloor n/2\rfloor)$ by \cite[Theorem 2.3]{vdB}. The probability of any mismatch in $B_{2n}$ is bounded by $(4n+1)^2$ times this quantity and tends to zero.
+
+Take $q=8^{-9}$ and fix $n\ge2$ so that this plus-boundary equilibrium gives $A_n$ probability below $q/2$. By finite-chain convergence, for some $t_0$ the same event under dynamics in $B_{3n}$ from all plus with frozen plus exterior has probability at most $q$ for every $T\ge t_0$. Tile by $Lz+B_n$, $L=2n+1$. At each tile use this upper process in $Lz+B_{3n}$ with the global marks there. It dominates the actual dynamics inside, from any start. Within each of the nine classes of $z$ modulo three, the resulting upper crossing events are independent because their simulation boxes are disjoint.
+
+An origin arm to radius $R>4n$ entails the upper crossing event for every visited tile, since at least one endpoint is outside that tile's concentric box of radius $2n$. The visited indices include a simple nearest-neighbour path starting at zero of $m=\lfloor R/L\rfloor$ steps, by deleting loops and truncating, since the final tile index has sup norm at least $\lceil(R-n)/L\rceil\ge m$. Each candidate has at least $(m+1)/9$ vertices in a common class. Thus the arm probability is at most
+\[
+ 4^m q^{(m+1)/9}=2^{-m}/8 .
+\]
+This tends to zero even from all plus and proves $T_*<\infty$.
+\end{proof}
+
+\begin{corollary}
+The infinite-time persistence conclusion $T_*=\infty$ holds for any even summable kernel with $J(z)\ge 2\beta_{\rm I}$ at all four nearest neighbours. Conversely, for each fixed $0<\beta<\beta_{\rm I}$, one has $T_*<\infty$ throughout some $\ell^1$ neighbourhood of its nearest-neighbour kernel among admissible kernels.
+\end{corollary}
+\begin{proof}
+For the first assertion, retain the nearest-neighbour edges and condition on all other edges in the finite expansion. The induced identifications can only increase the critical free crossing lower bound, and the initial comparison uses $p_0=\ell(W)$. For the second assertion fix $n$ and then a time in the preceding proof with upper crossing probability strictly below $q$. With plus exterior in the fixed box the generator is a continuous function of the kernel in $\ell^1$, so the strict inequality persists in a neighbourhood. The all-plus upper process still bounds the global system in that box and still uses only independent records within the box. Thus the nine-class argument at this single time applies without a range restriction, and Theorem~\ref{thm:time} gives the result.
+\end{proof}
+
+\section*{Scope of the conclusions}
+The threshold identity, exponential arm estimates and the test \eqref{eq:test} allow anisotropy. Critical nonpercolation here uses square symmetries. The test is a characterization by inequalities for single finite rectangles, with the scale allowed to vary. It does not evaluate $T_*$ in closed form for general interactions. The nearest-neighbour dichotomy uses equilibrium results specific to that model.
+
+
+\section*{Acknowledgments}
+
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The Brain held the author's earlier papers, the arguments, the calculations and the objections raised in the checks, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+
+The proofs are mathematical. Small finite examples that illustrate some of the identities are in the file \texttt{finite\_examples.py} in the repository of this paper, with its output in \texttt{finite\_examples\_output.txt} (Python~3, NumPy~2.3.5, SciPy~1.17.0); they are not used in any proof.
+
+\section*{Declaration of competing interest}
+
+Y.~Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a research project on AI systems working on open problems in mathematics. Y.~Shmalo chose the project, its goals and its list of problems, wrote the papers on which this one builds, and directed the work of the agents. The model and the percolation questions come from Alves, Amir, Baldasso and Teixeira~\cite{AABT}. The proof uses the OSSS inequality~\cite{OSSS} through the decision-tree method of Duminil-Copin, Raoufi and Tassion~\cite{DRT}, the crossing estimates of K\"ohler-Schindler and Tassion~\cite{KST}, and the equilibrium results of Higuchi~\cite{Hig}, van den Berg~\cite{vdB} and Duminil-Copin, Hongler and Nolin~\cite{DHN}, and it extends the author's paper~\cite{S}. Results known before this work are those cited. Theorems~\ref{thm:main}, \ref{thm:time}, \ref{thm:large} and~\ref{thm:ising} and their proofs are new.
+
+Over a hundred AI agents, OpenAI Codex and Claude (Anthropic), worked on this program of problems at different times, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. The Brain kept the author's earlier papers, the arguments, the calculations and the objections raised in the checks, so that each agent started from the work of the agents before it. The present paper was drafted by an OpenAI Codex research agent, which directed 31 further agent assignments for it: checks of particular steps, exploratory calculations and suggested corrections. In particular the agents worked on the revealment bound, the spatial mixing estimate, the criticality argument under the square symmetries and the equilibrium comparisons. These checks were part of the AI research process; they are not external referee reports, and the paper has not yet been refereed. No proof assistant was used. The author directed and authorized the release of this paper, stands behind every mathematical claim and citation, and is responsible for any remaining error.
+
+\begin{thebibliography}{AABT}
+\bibitem[AABT]{AABT} C. Alves, G. Amir, R. Baldasso and A. Teixeira, \emph{Percolation phase transition on planar spin systems}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{60} (2024), 2549--2580. \href{https://doi.org/10.1214/23-AIHP1410}{doi:10.1214/23-AIHP1410}. See also \href{https://arxiv.org/abs/2105.13314}{arXiv:2105.13314}.
+
+\bibitem[vdB]{vdB} J. van den Berg, \emph{Approximate zero-one laws and sharpness of the percolation transition in a class of models including two-dimensional Ising percolation}, Ann. Probab. \textbf{36} (2008), 1880--1903. \href{https://doi.org/10.1214/07-AOP380}{doi:10.1214/07-AOP380}.
+
+\bibitem[BE]{BE} J. van den Berg and A. Ermakov, \emph{A new lower bound for the critical probability of site percolation on the square lattice}, Random Structures Algorithms \textbf{8} (1996), 199--212.
+
+\bibitem[Car]{Car} S. Carstens, \emph{Non-coexistence of infinite clusters in two-dimensional dependent site percolation}, J. Stat. Phys. (2011). \href{https://doi.org/10.1007/s10955-011-0329-1}{doi:10.1007/s10955-011-0329-1}. Corollary 1 in \href{https://arxiv.org/abs/1103.0901v2}{arXiv:1103.0901v2}.
+
+\bibitem[OSSS]{OSSS} R. O'Donnell, M. Saks, O. Schramm and R. A. Servedio, \emph{Every decision tree has an influential variable}, 46th IEEE Symposium on Foundations of Computer Science (2005), 31--39.
+
+\bibitem[DHKN]{DHKN} S. Dughmi, J. Hartline, R. Kleinberg and R. Niazadeh, \emph{Bernoulli factories and black-box reductions in mechanism design}, STOC (2017). \href{https://arxiv.org/abs/1703.04143}{arXiv:1703.04143}.
+
+\bibitem[DHN]{DHN} H. Duminil-Copin, C. Hongler and P. Nolin, \emph{Connection probabilities and RSW-type bounds for the two-dimensional FK Ising model}, Comm. Pure Appl. Math. \textbf{64} (2011). \href{https://doi.org/10.1002/cpa.20370}{doi:10.1002/cpa.20370}.
+
+\bibitem[DRT]{DRT} H. Duminil-Copin, A. Raoufi and V. Tassion, \emph{Sharp phase transition for the random-cluster and Potts models via decision trees}, Ann. of Math. \textbf{189} (2019), 75--99. \href{https://doi.org/10.4007/annals.2019.189.1.2}{doi:10.4007/annals.2019.189.1.2}.
+
+\bibitem[Gla]{Gla} R.~J.~Glauber, \emph{Time-dependent statistics of the Ising model}, J. Math. Phys. \textbf{4} (1963), 294--307. \href{https://doi.org/10.1063/1.1703954}{doi:10.1063/1.1703954}.
+
+\bibitem[Gri]{Gri} G.~Grimmett, \emph{Percolation}, second edition, Grundlehren der mathematischen Wissenschaften \textbf{321}, Springer, Berlin, 1999. \href{https://doi.org/10.1007/978-3-662-03981-6}{doi:10.1007/978-3-662-03981-6}.
+
+\bibitem[Hig]{Hig} Y. Higuchi, \emph{A sharp transition for the two-dimensional Ising percolation}, Probab. Theory Related Fields \textbf{97} (1993), 489--514. \href{https://doi.org/10.1007/BF01192961}{doi:10.1007/BF01192961}.
+
+\bibitem[LP]{LP} G. Last and M. Penrose, \emph{Lectures on the Poisson Process}, Institute of Mathematical Statistics Textbooks \textbf{7}, Cambridge University Press, 2017.
+
+\bibitem[Lig]{Lig85} T.~M.~Liggett, \emph{Interacting Particle Systems}, Grundlehren der mathematischen Wissenschaften \textbf{276}, Springer, New York, 1985. \href{https://doi.org/10.1007/978-1-4613-8542-4}{doi:10.1007/978-1-4613-8542-4}.
+
+\bibitem[KST]{KST} L. K\"ohler-Schindler and V. Tassion, \emph{Crossing probabilities for planar percolation}, Duke Math. J. \textbf{172} (2023), 809--838. \href{https://doi.org/10.1215/00127094-2022-0015}{doi:10.1215/00127094-2022-0015}.
+
+\bibitem[S]{S} Y. Shmalo, \emph{Exponential decay below the critical density for a long-range Glauber dynamics at finite time}, research manuscript, December 2026. \href{https://github.com/yspennstate/exponential-decay-long-range-glauber-finite-time}{Source repository}.
+
+\bibitem[Shm1]{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.\\
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem[Shm2]{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.\\
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[Shm3]{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026.
+\url{https://doi.org/10.5281/zenodo.24150837}.\\
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\end{thebibliography}
+\end{document}

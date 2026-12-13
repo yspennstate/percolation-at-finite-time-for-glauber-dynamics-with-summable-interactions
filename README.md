@@ -8,4 +8,4 @@ We study nearest-neighbour percolation in a planar logistic spin system started 
 
 Paper: [percolation-at-finite-time-for-glauber-dynamics-with-summable-interactions.pdf](percolation-at-finite-time-for-glauber-dynamics-with-summable-interactions.pdf)
 
-DOI: [10.5281/zenodo.25157935](https://doi.org/10.5281/zenodo.25157935)
+DOI: [10.5281/zenodo.25157934](https://doi.org/10.5281/zenodo.25157934)
